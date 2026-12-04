@@ -8,12 +8,5 @@ jobs:
       - run: docker run hello-world
       - run: bash container.sh
       - run: bash container.sh
-      - run: docker build -t minside .
-      - run: docker run -d --name site -p 8080:80 minside
-      - run: curl -f localhost:8080
-      - run: docker stop site
-      - run: docker rm site
-      - run: docker run -d --name site2 -p 9090:80 minside
-      - run: curl -f localhost:9090
-      - run: docker stop site2
-      - run: docker rm site2
+      - run: bash image.sh
+      - run: bash image.sh
