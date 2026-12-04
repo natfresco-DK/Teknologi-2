@@ -10,6 +10,6 @@ jobs:
       - run: bash container.sh
       - run: docker build -t minside .
       - run: docker run -d --name site -p 8080:8000 minside
-      - run: docker curl -f http://localhost:8080
+      - run: curl -f http://localhost:8080
       - run: docker stop web
       - run: docker rm web
