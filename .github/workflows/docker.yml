@@ -11,5 +11,5 @@ jobs:
       - run: docker build -t minside .
       - run: docker run -d --name site -p 8080:80 minside
       - run: curl -f localhost:8080
-      - run: docker stop minside
-      - run: docker rm minside
+      - run: docker stop site
+      - run: docker rm site
