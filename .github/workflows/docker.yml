@@ -10,3 +10,4 @@ jobs:
       - run: bash container.sh
       - run: bash image.sh
       - run: bash image.sh
+      - run: bash valume.sh
