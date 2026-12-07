@@ -9,6 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -t kantine kantine/.
-      - run: docker run -d --name kantine -p 8100:80 kantine
+      - run: docker run --rm -d --name kantine -p 8100:80 kantine
       - run: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:8100
-      - run: docker rm -f kantine
+      - run: docker stop kantine
