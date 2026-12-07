@@ -6,8 +6,7 @@ services:
       - bakke:/app/bakke
   kasse:
     image: curlimages/curl
-    command: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://web:80
-    depends_on:
-      - menu
+    command: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://menu:80
+    depends_on: [menu]
 volumes:
   bakke:
