@@ -22,7 +22,7 @@ jobs:
       - run: bash kantine/bakke.sh
       - run: docker compose up -d --build menu
         working-directory: kantine
-      - run: docker compose up -b --build kasse
+      - run: docker compose run --rm kasse
         working-directory: kantine
       - run: docker compose down
         working-directory: kantine
