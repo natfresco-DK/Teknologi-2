@@ -15,3 +15,5 @@ jobs:
       - run: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:8100
       - run: docker down kantine
         if: always()
+      - run: docker rm kantine
+        if: always()
