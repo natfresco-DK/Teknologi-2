@@ -1,7 +1,8 @@
 name: kantine.yml
 on:
   push:
-    branches: [ "master" ]
+    branches: ["master"]
+
 jobs:
   docker:
     runs-on: ubuntu-latest
@@ -11,8 +12,10 @@ jobs:
       - run: bash kantine/kokken.sh
       - run: bash kantine/kokken.sh
       - run: docker build -t kantine kantine/.
-      - run: docker run -d --name kantine -p 8100:80 kantine
-      - run: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:8100
-      - run: docker stop kantine
-      - run: docker rm kantine
-      - run: docker ps -a
+
+      - run: |
+          docker run -d --name kantine -p 8100:80 kantine
+          curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:8100
+          docker stop kantine
+          docker rm kantine
+          docker ps -a
