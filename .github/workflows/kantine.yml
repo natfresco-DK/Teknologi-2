@@ -13,3 +13,5 @@ jobs:
         run: bash kantine/kokken.sh
       - name: run Kokken2
         run: bash kantine/kokken.sh
+      - name: Build docker file
+        run: docker build -t kantine
