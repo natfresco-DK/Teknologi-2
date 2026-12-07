@@ -8,4 +8,6 @@ docker volume create bestillinger
 docker build -t bestilling .
 docker run -d --name bakke -v bestillinger:/bestillinger bestilling
 docker exec bakke sh -c "echo mad > /bestillinger/bestilling.txt"
+docker stop bakke
+docker rm bakke
 docker run --rm -v bestillinger:/bestillinger bestilling cat /bestillinger/bestilling.txt
