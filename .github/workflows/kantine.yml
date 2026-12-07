@@ -20,9 +20,7 @@ jobs:
       - run: bash kantine/dagensret.sh
       - run: bash kantine/dagensret.sh
       - run: bash kantine/bakke.sh
-      - run: docker compose up -d --build menu
-        working-directory: kantine
+      - run: docker compose -f kantine/compose.yaml up -d --build menu
       - run: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:8100
-      - run: docker compose down
-        working-directory: kantine
+      - run: docker compose -f kantine/compose.yaml down
         if: always()
