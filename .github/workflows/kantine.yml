@@ -17,3 +17,4 @@ jobs:
       - run: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:9110
       - run: docker stop kantine kantine2
       - run: docker rm kantine kantine2
+      - run: bash kantine/dagensret.sh
