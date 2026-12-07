@@ -11,5 +11,5 @@ services:
     depends_on:
       - web
 volumes:
-    data:
+  data:
 
