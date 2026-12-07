@@ -1,5 +1,13 @@
-name: "menu"
 services:
   menu:
     build: .
     ports: ["8100:80"]
+    volumes:
+      - bakke:/app/bakke
+  kasse:
+    image: curlimages/curl
+    command: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://web:80
+    depends_on:
+      - menu
+volumes:
+  bakke:

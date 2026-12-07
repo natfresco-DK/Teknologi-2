@@ -22,7 +22,8 @@ jobs:
       - run: bash kantine/bakke.sh
       - run: docker compose up -d --build menu
         working-directory: kantine
-      - run: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:8100
+      - run: docker compose up -b --build kasse
+        working-directory: kantine
       - run: docker compose down
         working-directory: kantine
         if: always()
