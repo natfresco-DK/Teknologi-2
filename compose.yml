@@ -3,8 +3,13 @@ services:
     build: .
     ports:
       - "8080:80"
+    volumes:
+      - data:/app/data
   check:
     image: curlimages/curl
     command: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://web:80
     depends_on:
       - web
+volumes:
+    data:
+
