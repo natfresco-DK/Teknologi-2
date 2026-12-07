@@ -1,5 +1,5 @@
 name: "menu"
 services:
-  web:
+  menu:
     build: .
     ports: ["8100:80"]
