@@ -11,3 +11,5 @@ jobs:
         run: docker run alpine
       - name: Run Kokken
         run: bash kantine/kokken.sh
+      - name: run Kokken2
+        run: bash kantine/kokken.sh
