@@ -3,3 +3,8 @@ services:
     build: .
     ports:
       - "8080:80"
+  check:
+    image: curlimages/curl
+    command: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://web:80
+    depends_on:
+      - web
