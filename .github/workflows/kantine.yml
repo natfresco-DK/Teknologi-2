@@ -12,6 +12,8 @@ jobs:
       - run: bash kantine/kokken.sh
       - run: docker build -t kantine kantine/.
       - run: docker run -d --name kantine -p 8100:80 kantine
+      - run: docker run -d --name kantine2 -p 9110:80 kantine
       - run: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:8100
-      - run: docker stop kantine
-      - run: docker rm kantine
+      - run: curl --retry 10 --retry-all-errors --retry-delay 1 -sf http://localhost:9110
+      - run: docker stop kantine kantine2
+      - run: docker rm kantine kantine2
