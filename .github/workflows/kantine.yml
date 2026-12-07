@@ -19,3 +19,4 @@ jobs:
       - run: docker rm kantine kantine2
       - run: bash kantine/dagensret.sh
       - run: bash kantine/dagensret.sh
+      - run: bash kantine/bakke.sh
